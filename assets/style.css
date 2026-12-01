@@ -17,6 +17,8 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --radius: 10px;
   --max: 1080px;
+  /* Native UI (scrollbars, form controls) follows the page's scheme. */
+  color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -110,6 +112,8 @@ pre {
   background: var(--code-bg); color: var(--code-text);
   border: 1px solid var(--border);
   border-radius: var(--radius); font: 14px/1.55 var(--mono);
+  /* Code blocks are dark in both schemes, and so are their scrollbars. */
+  color-scheme: dark;
 }
 .code-title {
   font: 12px/1 var(--mono); color: var(--muted);
@@ -264,6 +268,9 @@ h2 .badge { vertical-align: middle; margin-left: 8px; font-size: 0.75rem; letter
 .captions li { margin: 0 0 10px; color: var(--muted); font-size: 0.97rem; }
 .captions strong { color: var(--text); }
 
+.tour-pause { display: none; align-items: center; gap: 6px; margin-top: 10px; color: var(--muted); font-size: 0.9rem; cursor: pointer; }
+.tour-pause input { margin: 0; accent-color: var(--accent); }
+
 @media (prefers-reduced-motion: no-preference) {
   .tour .s1, .tour .s2, .tour .s3, .tour .s4, .tour .s5, .tour .s6, .tour .s7 {
     animation: tour-spot var(--tour-cycle) infinite both;
@@ -300,7 +307,12 @@ h2 .badge { vertical-align: middle; margin-left: 8px; font-size: 0.75rem; letter
     background: var(--accent); border-radius: 2px; transform-origin: left;
     animation: tour-bar var(--tour-step) linear infinite;
   }
-  .tour:hover *, .tour:hover .captions::after { animation-play-state: paused; }
+  .tour:hover *, .tour:hover .captions::after,
+  .tour:has(.tour-pause input:checked) *,
+  .tour:has(.tour-pause input:checked) .captions::after { animation-play-state: paused; }
+  /* The tour runs for good, so it can be paused from the keyboard too
+     (WCAG 2.2.2). The control only shows when the tour moves. */
+  .tour-pause { display: inline-flex; }
 }
 
 /* A step is 1/7 of the cycle: 14.29%. */
@@ -355,6 +367,7 @@ h2 .badge { vertical-align: middle; margin-left: 8px; font-size: 0.75rem; letter
 
 /* Comparison table */
 .compare-wrap { overflow-x: auto; }
+.compare-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .compare { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .compare th, .compare td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
 .compare thead th { color: var(--muted); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
