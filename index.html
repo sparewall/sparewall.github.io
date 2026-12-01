@@ -102,6 +102,7 @@
             <li><strong>Metrics and backups.</strong> Prometheus metrics, with their history kept on the node and charted in the web UI if you like, and encrypted configuration backups with restic.</li>
             <li><strong>API-driven.</strong> The CLI, your scripts and the web UI all drive the same API. The web UI stays off until you turn it on.</li>
           </ol>
+          <label class="tour-pause"><input type="checkbox"> Pause the tour</label>
         </figure>
       </div>
     </div>
@@ -124,6 +125,7 @@
             <ul>
               <li><code>sparewall failover</code> moves the gateway back when you choose, from either node.</li>
               <li>Upgrades and configuration changes start from either node, and the pair stays in step.</li>
+              <li>API tokens and secrets follow the pair, so a script that uses the gateway address keeps working after a failover.</li>
               <li>A two-NIC pair needs no VLANs. <a href="docs/pairing/">Running a pair</a> covers the layouts and what each isolates.</li>
             </ul>
           </div>
@@ -141,7 +143,9 @@
             <ul>
               <li>Raw nftables rules beside zone policy, for what zones don't cover. Sparewall never flushes anyone else's tables.</li>
               <li>IPv6 by DHCPv6 with prefix delegation, SLAAC or static, with router advertisements inside and no renumbering at a failover.</li>
+              <li>Rules can name a device, such as a phone, a tablet or a TV, by its MAC or DHCP reservation, and follow its addresses as they change, IPv6 privacy addresses included.</li>
               <li>Rules can name a host by its suffix in a delegated prefix, and keep matching when the ISP renumbers it.</li>
+              <li>IP blocklists, such as CrowdSec's or Spamhaus DROP, drop the addresses they list ahead of the policies, port forwards included.</li>
             </ul>
           </div>
           <div class="card">
@@ -159,6 +163,7 @@
               <li>Make a network's clients use the resolver you chose, whatever server they ask, and turn away DNS over TLS and QUIC so they fall back to it.</li>
               <li>Block ads and other names per network, from hosts files, plain lists and adblock-style lists the nodes fetch themselves, with your own blocks and exceptions.</li>
               <li>Dynamic DNS keeps names at the site's public address, through DynDNS2-style services, Cloudflare or DuckDNS.</li>
+              <li>Forward upstream over DNS over TLS, and take the time from NTS servers, each one verified against its name.</li>
               <li>Pass options of your own to Kea and Unbound, such as conditional forwarding to an internal domain's servers. Sparewall refuses the ones it manages itself.</li>
             </ul>
           </div>
@@ -166,6 +171,7 @@
             <h3>Planned</h3>
             <ul>
               <li>A DNS resolver per network, from <a href="https://github.com/sparewall/sparewall/issues/75">containerized providers</a>, Pi-hole first.</li>
+              <li><a href="https://github.com/sparewall/sparewall/issues/329">Smart queue management</a> with CAKE, <a href="https://github.com/sparewall/sparewall/issues/330">bandwidth caps</a> per network or per device, and <a href="https://github.com/sparewall/sparewall/issues/331">time-of-day schedules</a> for rules.</li>
               <li><a href="https://github.com/sparewall/sparewall/issues/144">PXE options</a> for network boot.</li>
               <li><a href="https://github.com/sparewall/sparewall/issues/217">DHCPv6</a> on inside networks, and <a href="https://github.com/sparewall/sparewall/issues/218">IPv6 through VPN tunnels</a>, after 1.0.</li>
             </ul>
@@ -219,7 +225,8 @@
           <li>Each page offers only what the user's role allows, and the node checks every call regardless.</li>
           <li>The status page charts throughput, CPU, memory, connection-tracking table use and rule hits over the last hour, day or week, when the node keeps its metrics history.</li>
           <li>The Logs, Logged traffic and Network pages cover troubleshooting, down to a packet capture downloaded as a pcap. In a pair, each has a switch to the other node's view.</li>
-          <li>Admins see when an update is available and can start the upgrade there, and manage users and tokens. A new password is hashed in the browser, so only the hash reaches the node.</li>
+          <li>What the CLI does day to day is there too: secrets, each VPN peer's configuration as a file or a QR code, backups, an export of any generation, a pair's failover and sync, and a Devices page that lists what the node sees on its networks and names a device from that list in one step.</li>
+          <li>The toolbar shows the version each node runs, and admins see the newest image, start an upgrade, and manage users and tokens. A new password is hashed in the browser, so only the hash reaches the node.</li>
           <li>The UI loads nothing from outside the node.</li>
           <li>Scripts use the same API with a token: <code>POST /call/&lt;interface&gt;.&lt;Method&gt;</code>, described by an OpenAPI 3.1 document at <code>/openapi.json</code>. The UI's API page lists every call with the role it needs and a <code>curl</code> example.</li>
         </ul>
@@ -277,9 +284,9 @@
 
     <section id="compare">
       <div class="wrap">
-        <h2>How it compares</h2>
+        <h2 id="compare-title">How it compares</h2>
         <p class="intro">Sparewall sits beside the open-source firewalls and the vendor routers a homelab or small office would also consider. The basics, from each project's own documentation:</p>
-        <div class="compare-wrap">
+        <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="compare-title">
           <table class="compare">
             <thead>
               <tr><th scope="col">Project</th><th scope="col">Based on</th><th scope="col">Core license</th><th scope="col">Runs on</th><th scope="col">Configured by</th></tr>
