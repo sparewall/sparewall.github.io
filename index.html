@@ -167,11 +167,19 @@
               <li>Pass options of your own to Kea and Unbound, such as conditional forwarding to an internal domain's servers. Sparewall refuses the ones it manages itself.</li>
             </ul>
           </div>
+          <div class="card">
+            <h3>Shaping and schedules</h3>
+            <ul>
+              <li>CAKE on the WAN shapes downloads as well as uploads, so a big download doesn't add its delay to everything else. Presets cover cable, VDSL2 and ADSL.</li>
+              <li>Cap a device, or every device on a network, each to its own rate, IPv6 included. Caps sit under the WAN's shaping.</li>
+              <li>A rule can give its connections a priority, from voice to bulk, both ways and through a failover.</li>
+              <li>Rules can apply only at set times, such as no internet for a child's tablet after bedtime. A rule that blocks also ends the connections already open when its schedule starts.</li>
+            </ul>
+          </div>
           <div class="card planned">
             <h3>Planned</h3>
             <ul>
               <li>A DNS resolver per network, from <a href="https://github.com/sparewall/sparewall/issues/75">containerized providers</a>, Pi-hole first.</li>
-              <li><a href="https://github.com/sparewall/sparewall/issues/329">Smart queue management</a> with CAKE, <a href="https://github.com/sparewall/sparewall/issues/330">bandwidth caps</a> per network or per device, and <a href="https://github.com/sparewall/sparewall/issues/331">time-of-day schedules</a> for rules.</li>
               <li><a href="https://github.com/sparewall/sparewall/issues/144">PXE options</a> for network boot.</li>
               <li><a href="https://github.com/sparewall/sparewall/issues/217">DHCPv6</a> on inside networks, and <a href="https://github.com/sparewall/sparewall/issues/218">IPv6 through VPN tunnels</a>, after 1.0.</li>
             </ul>
@@ -195,23 +203,23 @@
           <figure class="shot">
             <picture>
               <source srcset="assets/screenshots/status-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/screenshots/status-light.webp" width="1600" height="1000" loading="lazy" alt="The status page: the node's links and connection count, above charts of the last hour's traffic in and out, CPU and memory, connection tracking and rule hits.">
+              <img src="assets/screenshots/status-light.webp" width="1600" height="1000" loading="lazy" alt="The status page's history: charts of the last hour's traffic in and out, CPU and memory, connection tracking, rule hits, the WAN queue's delay and drops, and the traffic of two capped devices.">
             </picture>
-            <figcaption><strong>Status.</strong> Health, links and connections as they change, with charts of the last hour, day or week.</figcaption>
+            <figcaption><strong>Status.</strong> Health, links, connections and schedules as they change, with charts of the last hour, day or week, the WAN queue and capped devices included.</figcaption>
           </figure>
           <figure class="shot">
             <picture>
-              <source srcset="assets/screenshots/network-dark.webp" media="(prefers-color-scheme: dark)">
-              <img src="assets/screenshots/network-light.webp" width="1600" height="1000" loading="lazy" alt="The network page's Tools section: a DNS lookup of sparewall.org from the node, with its answer.">
+              <source srcset="assets/screenshots/devices-dark.webp" media="(prefers-color-scheme: dark)">
+              <img src="assets/screenshots/devices-light.webp" width="1600" height="1000" loading="lazy" alt="The devices page: a laptop, a tablet and a TV, each with its MAC and the address it is matched by now, and the tablet's and the TV's download and upload rates against their caps, above the devices the node sees on its networks.">
             </picture>
-            <figcaption><strong>Network.</strong> Neighbours and routes, ping, traceroute and DNS lookups from the node, and packet captures.</figcaption>
+            <figcaption><strong>Devices.</strong> Each device rules can name, the addresses it has now, and, for a capped device, its rate against its cap. Name a new one from what the node sees on its networks.</figcaption>
           </figure>
           <figure class="shot">
             <picture>
               <source srcset="assets/screenshots/config-dark.webp" media="(prefers-color-scheme: dark)">
               <img src="assets/screenshots/config-light.webp" width="1600" height="1000" loading="lazy" alt="The configuration page: a search for dhcp lists every matching setting, beside the networks section.">
             </picture>
-            <figcaption><strong>Configuration.</strong> A form built from the document's schema, with a search over every setting, and errors marked at the field they concern. Review the node's own dry run, then apply with a window to confirm in.</figcaption>
+            <figcaption><strong>Configuration.</strong> A form built from the document's schema, with a search over every setting, and errors and warnings marked at the field they concern. Review the node's own dry run, then apply with a window to confirm in.</figcaption>
           </figure>
           <figure class="shot">
             <picture>
@@ -223,11 +231,11 @@
         </div>
         <ul class="checks">
           <li>Each page offers only what the user's role allows, and the node checks every call regardless.</li>
-          <li>The status page charts throughput, CPU, memory, connection-tracking table use and rule hits over the last hour, day or week, when the node keeps its metrics history.</li>
+          <li>The status page charts throughput, CPU, memory, connection-tracking table use and rule hits over the last hour, day or week, when the node keeps its metrics history. With shaping on, it also charts the WAN queue's delay and drops and each capped device's traffic, and a Schedules card shows which schedules are on, and until when.</li>
           <li>The Logs, Logged traffic and Network pages cover troubleshooting, down to a packet capture downloaded as a pcap. In a pair, each has a switch to the other node's view.</li>
-          <li>What the CLI does day to day is there too: secrets, each VPN peer's configuration as a file or a QR code, backups, an export of any generation, a pair's failover and sync, and a Devices page that lists what the node sees on its networks and names a device from that list in one step.</li>
+          <li>What the CLI does day to day is there too: secrets, each VPN peer's configuration as a file or a QR code, backups, an export of any generation, a pair's failover and sync, and a Devices page that lists what the node sees on its networks, names a device from that list in one step, and shows each capped device's rate against its cap.</li>
           <li>The toolbar shows the version each node runs, and admins see the newest image, start an upgrade, and manage users and tokens. A new password is hashed in the browser, so only the hash reaches the node.</li>
-          <li>The UI loads nothing from outside the node.</li>
+          <li>The UI loads nothing from outside the node, and enforces Trusted Types. Its text follows the size set in the OS, and its landmarks and skip link help keyboard and screen-reader users.</li>
           <li>Scripts use the same API with a token: <code>POST /call/&lt;interface&gt;.&lt;Method&gt;</code>, described by an OpenAPI 3.1 document at <code>/openapi.json</code>. The UI's API page lists every call with the role it needs and a <code>curl</code> example.</li>
         </ul>
         <p><a href="docs/operations/#the-web-ui-and-http-api">The web UI and HTTP API in the documentation</a></p>
