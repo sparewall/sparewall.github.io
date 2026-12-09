@@ -134,7 +134,7 @@
             <ul>
               <li>Named users and API tokens, each with a role: monitor, viewer, operator or admin.</li>
               <li>Secrets are encrypted on the node, bound to its TPM where it has one, and shared with the peer.</li>
-              <li>Post-quantum key exchange by default: Rosenpass on the pair's sync tunnel, and ML-KEM hybrids for HTTPS and SSH. <a href="docs/design/#cryptography">Cryptography</a> covers the rest.</li>
+              <li>Post-quantum key exchange by default: Rosenpass on the pair's sync tunnel, and ML-KEM hybrids for HTTPS and SSH with clients that offer them. <a href="docs/design/#cryptography">Cryptography</a> covers the rest.</li>
               <li><code>management.sources</code> limits which hosts reach SSH and HTTPS.</li>
               <li>The coordinator runs in its own enforcing SELinux domain, and the web UI's gateway is an unprivileged, sandboxed service.</li>
             </ul>
