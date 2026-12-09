@@ -96,7 +96,7 @@
           <ol class="captions">
             <li><strong>Zone-based firewall.</strong> Write policy between zones, once for IPv4 and IPv6; nftables enforces it, and anything not allowed is dropped.</li>
             <li><strong>Designed for failover.</strong> A pair shares the gateway address. If the active node fails, the standby takes over and connections carry on.</li>
-            <li><strong>Secure by default.</strong> An immutable, signed bootc image, internal services written in Rust, and replication between the nodes inside WireGuard.</li>
+            <li><strong>Secure by default.</strong> An immutable, signed bootc image, internal services written in Rust, and replication between the nodes inside WireGuard, with a post-quantum key from Rosenpass.</li>
             <li><strong>DHCP and DNS in containers.</strong> ISC Kea and Unbound run as containers, pinned by digest.</li>
             <li><strong>WireGuard VPNs.</strong> For remote users, to other sites, and out through a VPN provider. Peers are entries in the document, and each VPN is a zone like any other.</li>
             <li><strong>Metrics and backups.</strong> Prometheus metrics, with their history kept on the node and charted in the web UI if you like, and encrypted configuration backups with restic.</li>
@@ -130,10 +130,11 @@
             </ul>
           </div>
           <div class="card">
-            <h3>Users, roles and secrets</h3>
+            <h3>Users, secrets and crypto</h3>
             <ul>
               <li>Named users and API tokens, each with a role: monitor, viewer, operator or admin.</li>
               <li>Secrets are encrypted on the node, bound to its TPM where it has one, and shared with the peer.</li>
+              <li>Post-quantum key exchange by default: Rosenpass on the pair's sync tunnel, and ML-KEM hybrids for HTTPS and SSH with clients that offer them. <a href="docs/design/#cryptography">Cryptography</a> covers the rest.</li>
               <li><code>management.sources</code> limits which hosts reach SSH and HTTPS.</li>
               <li>The coordinator runs in its own enforcing SELinux domain, and the web UI's gateway is an unprivileged, sandboxed service.</li>
             </ul>
@@ -233,7 +234,7 @@
           <li>Each page offers only what the user's role allows, and the node checks every call regardless.</li>
           <li>The status page charts throughput, CPU, memory, connection-tracking table use and rule hits over the last hour, day or week, when the node keeps its metrics history. With shaping on, it also charts the WAN queue's delay and drops and each capped device's traffic, and a Schedules card shows which schedules are on, and until when.</li>
           <li>The Logs, Logged traffic and Network pages cover troubleshooting, down to a packet capture downloaded as a pcap. In a pair, each has a switch to the other node's view.</li>
-          <li>What the CLI does day to day is there too: secrets, each VPN peer's configuration as a file or a QR code, backups, an export of any generation, a pair's failover and sync, and a Devices page that lists what the node sees on its networks, names a device from that list in one step, and shows each capped device's rate against its cap.</li>
+          <li>What the CLI does day to day is there too: secrets, each VPN peer's configuration as a file or a QR code and a new preshared key for it, backups, an export of any generation, a pair's failover and sync, and a Devices page that lists what the node sees on its networks, names a device from that list in one step, and shows each capped device's rate against its cap.</li>
           <li>The toolbar shows the version each node runs, and admins see the newest image, start an upgrade, and manage users and tokens. A new password is hashed in the browser, so only the hash reaches the node.</li>
           <li>The UI loads nothing from outside the node, and enforces Trusted Types. Its text follows the size set in the OS, and its landmarks and skip link help keyboard and screen-reader users.</li>
           <li>Scripts use the same API with a token: <code>POST /call/&lt;interface&gt;.&lt;Method&gt;</code>, described by an OpenAPI 3.1 document at <code>/openapi.json</code>. The UI's API page lists every call with the role it needs and a <code>curl</code> example.</li>
