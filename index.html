@@ -365,6 +365,8 @@
       <div class="wrap">
         <h2>Install</h2>
         <p class="intro">Every release carries an installer, disk images and the CLI, with SBOMs and signed checksums. The image is also at <code>ghcr.io/sparewall/sparewall</code>, and nodes on the <code>stable</code> channel are offered each new release, or upgrade themselves in a maintenance window.</p>
+        <!-- Temporary: remove once nodes installed on XFS have had time to move to 0.14.0. -->
+        <p class="notice"><strong>Installed before 0.13.0?</strong> Your node needs a reinstall before it can run 0.14.0. <a href="https://github.com/orgs/sparewall/discussions/546">The announcement</a> says how to check, and what to do.</p>
         <div class="grid">
           <div class="card">
             <h3>1. The CLI</h3>
