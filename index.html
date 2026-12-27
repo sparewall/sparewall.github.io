@@ -364,7 +364,7 @@
     <section id="install">
       <div class="wrap">
         <h2>Install</h2>
-        <p class="intro">Every release carries an installer, disk images and the CLI, with SBOMs and signed checksums. The image is also at <code>ghcr.io/sparewall/sparewall</code>, and nodes on the <code>stable</code> channel are offered each new release, or upgrade themselves in a maintenance window.</p>
+        <p class="intro">Every release carries an installer, disk images and the CLI, with SBOMs and signed checksums. The image is also at <code>ghcr.io/sparewall/sparewall</code>, and nodes on the <code>stable</code> channel are offered each new release, or upgrade themselves in a maintenance window. Releases are 0.x for now: usable, but the schema and the APIs may still change before 1.0. Read the <a href="releases/">release notes</a> before you <a href="docs/operations/#upgrades">upgrade</a>.</p>
         <!-- Temporary: remove once nodes installed on XFS have had time to move to 0.14.0. -->
         <p class="notice"><strong>Installed before 0.13.0?</strong> Your node needs a reinstall before it can run 0.14.0. <a href="https://github.com/orgs/sparewall/discussions/546">The announcement</a> says how to check, and what to do.</p>
         <div class="grid">
@@ -416,7 +416,7 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
     <section id="roadmap">
       <div class="wrap">
         <h2>Roadmap</h2>
-        <p class="intro">Sparewall is built bottom-up, and each milestone ends with tests that run in CI. Releases so far are 0.x: usable, but the schema and the APIs may still change before 1.0. The full plan is in the <a href="docs/design/#development-milestones">design document</a>.</p>
+        <p class="intro">Sparewall is built bottom-up, and each milestone ends with tests that run in CI. The full plan is in the <a href="docs/design/#development-milestones">design document</a>.</p>
         <ol class="roadmap">
           <li><span class="n">0</span><div><strong>Foundations</strong><span>CI, a signed bootc image, license gates</span></div><span class="state done">0.1.0</span></li>
           <li><span class="n">1</span><div><strong>Standalone core</strong><span>Coordinator, CLI, schema v1, confirm and rollback</span></div><span class="state done">0.1.0</span></li>
